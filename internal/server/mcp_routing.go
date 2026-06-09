@@ -242,7 +242,7 @@ func (p *MCPProxyServer) makeDirectModeHandler(serverName, toolName string, anno
 			case string:
 				responseText = v
 			default:
-				responseBytes, marshalErr := json.Marshal(v)
+				responseBytes, marshalErr := prettyMarshal(v)
 				if marshalErr != nil {
 					responseText = fmt.Sprintf("%v", v)
 				} else {

@@ -70,7 +70,7 @@ func forwardContentResult(result interface{}, truncator *truncate.Truncator, cac
 	if !ok || ctr == nil {
 		// Fallback: not a CallToolResult (should not happen with current upstream chain,
 		// but guard against future changes). Use legacy JSON-wrap behavior.
-		jsonBytes, err := json.Marshal(result)
+		jsonBytes, err := prettyMarshal(result)
 		if err != nil {
 			return mcp.NewToolResultError(fmt.Sprintf("Failed to serialize result: %v", err)), "", false
 		}

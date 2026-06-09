@@ -1,7 +1,6 @@
 package server
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/mark3labs/mcp-go/mcp"
@@ -52,7 +51,7 @@ func toolChangedApprovalResult(serverName, toolName string, approval *storage.To
 // toolPolicyJSONResult serializes a policy response map into a tool result,
 // degrading to an error result if serialization fails.
 func toolPolicyJSONResult(response map[string]interface{}, description string) *mcp.CallToolResult {
-	jsonResult, err := json.Marshal(response)
+	jsonResult, err := prettyMarshal(response)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("Failed to serialize %s response: %v", description, err))
 	}

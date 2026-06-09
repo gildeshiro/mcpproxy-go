@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"sync"
 	"time"
@@ -352,7 +351,7 @@ func (p *MCPProxyServer) handleCodeExecution(ctx context.Context, request mcp.Ca
 	}
 
 	// Convert result to MCP response format
-	resultJSON, err := json.Marshal(result)
+	resultJSON, err := prettyMarshal(result)
 	if err != nil {
 		return nil, fmt.Errorf("failed to serialize result: %w", err)
 	}

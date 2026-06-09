@@ -848,7 +848,9 @@ func _readyzHandler() {} //nolint:unused // swagger documentation stub
 func (s *Server) writeJSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	if err := json.NewEncoder(w).Encode(data); err != nil {
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(data); err != nil {
 		s.logger.Error("Failed to encode JSON response", "error", err)
 	}
 }
